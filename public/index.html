@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MicroShield SOC Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="shell">
+      <header class="topbar card reveal">
+        <div>
+          <p class="eyebrow">MicroShield</p>
+          <h1>SOC Console</h1>
+          <p class="sub">Live tenant-focused attack telemetry</p>
+        </div>
+        <div class="status-wrap">
+          <span id="apiStatus" class="pill pending">Checking API...</span>
+        </div>
+      </header>
+
+      <section class="controls card reveal">
+        <label>
+          Tenant ID
+          <input id="tenantInput" value="tenantA" />
+        </label>
+        <label>
+          User ID
+          <input id="userInput" value="analyst-1" />
+        </label>
+        <label>
+          Refresh (sec)
+          <input id="refreshInput" type="number" min="2" step="1" value="5" />
+        </label>
+        <button id="applyBtn" type="button">Apply</button>
+      </section>
+
+      <section class="metrics reveal">
+        <article class="metric card">
+          <p>Total Events</p>
+          <h2 id="totalEvents">-</h2>
+        </article>
+        <article class="metric card">
+          <p>Blocked Events</p>
+          <h2 id="blockedEvents">-</h2>
+        </article>
+        <article class="metric card">
+          <p>Top Rule</p>
+          <h2 id="topRule">-</h2>
+        </article>
+        <article class="metric card">
+          <p>Last Update</p>
+          <h2 id="lastUpdate">-</h2>
+        </article>
+      </section>
+
+      <section class="grid reveal">
+        <article class="card panel">
+          <div class="panel-head">
+            <h3>Recent Events</h3>
+            <button id="reloadBtn" type="button">Reload</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Time</th>
+                  <th>Route</th>
+                  <th>Source</th>
+                  <th>Rule</th>
+                  <th>Status</th>
+                  <th>Tenant</th>
+                  <th>User</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTable">
+                <tr><td colspan="8" class="empty">Waiting for data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card panel">
+          <h3>Top Attack Rules</h3>
+          <ul id="rulesList" class="list">
+            <li class="empty">No data</li>
+          </ul>
+          <h3>Top Attacker IPs</h3>
+          <ul id="ipList" class="list">
+            <li class="empty">No data</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
